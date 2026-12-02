@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #BA9B6E;
-  --color-primary-hover: #A8895F;
-  --color-primary-active: #96764F;
+  --color-primary: #C4A265;
+  --color-primary-hover: #B18E52;
+  --color-primary-active: #8F6E39;
 
-  --color-brown: #45251A;
-  --color-brown-hover: #5E3526;
-  --color-beige: #E3DCD2;
-  --color-beige-soft: #F4F1EC;
-  --color-champagne: #E8E1D7;
-  --color-sand: #DCD2C5;
+  --color-obsidian: #15100D;
+  --color-brown: #2A1912;
+  --color-brown-hover: #3B241B;
+  --color-beige: #E7DFD3;
+  --color-beige-soft: #F6F1EA;
+  --color-champagne: #ECE2D2;
+  --color-sand: #DDD1C0;
 
-  --color-white: #FEFEFE;
-  --color-surface: #F7F6F4;
-  --color-border: #EAE8E5;
+  --color-white: #FEFCF9;
+  --color-surface: #F9F6F1;
+  --color-border: #EAE2D7;
 
-  --color-text: #252321;
-  --color-text-secondary: #3E3A36;
-  --color-text-muted: #55504B;
+  --color-text: #1F1814;
+  --color-text-secondary: #3E332C;
+  --color-text-muted: #5C4E45;
 
   --color-error: #B94A48;
-  --color-success: #506F55;
+  --color-success: #46694C;
 
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
@@ -115,6 +116,37 @@
   }
 }
 
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.procedure-card-enter {
+  animation: cardSlideIn 260ms ease-out both;
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms ease-out, opacity 200ms ease-out;
+  opacity: 0;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -122,10 +154,15 @@
 
   .hero-fade-in,
   .reveal-on-scroll,
-  .reveal-metric {
+  .reveal-metric,
+  .procedure-card-enter {
     opacity: 1;
     transform: none;
     animation: none;
+    transition: none;
+  }
+
+  .accordion-panel {
     transition: none;
   }
 

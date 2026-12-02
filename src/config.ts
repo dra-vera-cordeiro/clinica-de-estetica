@@ -1,47 +1,65 @@
 export const imagens = {
-  harmonizacao: "https://i.imgur.com/3HM94wW.jpeg",
-  toxina: "https://i.imgur.com/9NCOKyt.jpeg",
-  preenchimento: "https://i.imgur.com/2yRkOQD.jpeg",
-  bioestimuladores: "https://i.imgur.com/HxRYT29.jpeg",
-  skinbooster: "https://i.imgur.com/02bN4pX.jpeg",
-  limpeza: "https://i.imgur.com/KUem3tA.jpeg",
-  ultraformer: "https://i.imgur.com/qY7uVr0.jpeg",
-  laser: "https://i.imgur.com/31OQ7nf.jpeg",
-  corporalCard: "https://i.imgur.com/RkP2LfI.jpeg",
-  avaliacao: "https://i.imgur.com/vkoMXXR.jpeg",
-  corporalDestaque: "https://i.imgur.com/gyiVGgr.jpeg",
-  sobre: "https://i.imgur.com/x8iyGas.jpeg",
-  sobreDetalhe: "https://i.imgur.com/pKvgFpZ.jpeg",
-  profissional: "https://i.imgur.com/pTnKhTY.jpeg",
-  hero: "https://i.imgur.com/i3ZJJ92.png",
-  resultado1Antes: "",
-  resultado1Depois: "",
-  resultado2Antes: "",
-  resultado2Depois: "",
-  resultado3Antes: "",
-  resultado3Depois: "",
+  hero: "/assets/aistudio/banner-hero_dcc62e9e.png",
+  sobre: "/assets/aistudio/Tranquil_Modern_Facial_Treatment_c9c6d32a.png",
+  sobreDetalhe:
+    "/assets/aistudio/Modern_Est_tica_Avan_ada_Clinic_Interior_c49b8987.png",
+  profissional:
+    "/assets/aistudio/496737297_18304584481241584_776980455037336937_n_6fb0397b.jpg",
+  galeria1:
+    "/assets/aistudio/Modern_Est_tica_Avan_ada_Clinic_Interior_c49b8987.png",
+  galeria2: "/assets/aistudio/Tranquil_Modern_Facial_Treatment_c9c6d32a.png",
+  galeria3: "/assets/aistudio/496522667_18304584469241584_3418862921075965167_n_b4eefce6.jpg",
+  lavieen: "",
+  bioestimulador: "",
+  botox: "",
+  preenchimento: "",
+  skinbooster: "",
+  microagulhamento: "",
+  exossomos: "",
+  faceLift4d: "",
+  perfiloplastia: "",
+  harmonizacao: "",
+  regenerativaDestaque:
+    "/assets/aistudio/491432185_650695584515511_5685547210719504330_n_fa00d2ae.jpg",
+  resultado1:
+    "/assets/aistudio/Neutral_Minimalist_Skincare_Before_and_After_Instagram_Post_532606d0.png",
+  resultado2:
+    "/assets/aistudio/Simple_Photocentric_Before_and_After_Instagram_Post__1__9f3eab90.png",
+  resultado3:
+    "/assets/aistudio/Simple_Photocentric_Before_and_After_Instagram_Post_8734f168.png",
+  resultado4:
+    "/assets/aistudio/Beige_White_Minimlasit_Before_After_Beauty_Skincare_Your_Story_3b045765.png",
+  eventoJantar1:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.19.06_PM__1__257999fa.jpeg",
+  eventoJantar2:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.19.06_PM_b72148e4.jpeg",
+  eventoJantar3:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.19.08_PM_cbab2914.jpeg",
+  eventoJantar4:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.19.09_PM_08be35a9.jpeg",
+  eventoJantar5:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.19.08_PM__2__1f4214b0.jpeg",
 };
 
 export type ProcedureCategory =
-  | "Todos"
-  | "Faciais"
+  | "Injetáveis"
+  | "Regenerativos"
   | "Tecnologias"
-  | "Avaliação";
+  | "Corporais"
+  | "Todos";
 
 export interface ProcedureItem {
   id: string;
   name: string;
-  category: Exclude<ProcedureCategory, "Todos">;
-  duration: string;
+  category: Exclude<ProcedureCategory, "Todos" | "Corporais">;
   description: string;
-  highlight: string;
   image: string;
   imageAlt: string;
-  featured?: boolean;
 }
 
-export interface BodyTreatmentItem {
+export interface BodyProtocolItem {
   id: string;
+  group: "Protocolos Regenerativos" | "Procedimentos Corporais";
   name: string;
   description: string;
 }
@@ -54,22 +72,37 @@ export interface AboutMetric {
 
 export interface ResultCase {
   id: string;
-  title: string;
-  protocol: string;
-  timeline: string;
-  summary: string;
+  procedureLegend: string;
+  description?: string;
+  combinedImage?: string;
+  combinedImageAlt?: string;
+  fitMode?: "cover" | "contain";
   beforeImage?: string;
   beforeImageAlt?: string;
   afterImage?: string;
   afterImageAlt?: string;
 }
 
-export interface TestimonialItem {
+export interface GalleryPhoto {
   id: string;
-  patientName: string;
-  procedure: string;
-  quote: string;
-  featured?: boolean;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface EventPhoto {
+  src: string;
+  alt: string;
+}
+
+export interface EventItem {
+  id: string;
+  date: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  photos?: EventPhoto[];
+  isPlaceholder?: boolean;
 }
 
 export interface FaqItem {
@@ -83,64 +116,96 @@ export interface NavLinkItem {
   href: string;
 }
 
+export interface ClinicUnit {
+  id: string;
+  city: string;
+  label: string;
+  placeName: string;
+  address: string;
+  complement?: string;
+  directionsLabel?: string;
+  directionsUrl?: string;
+}
+
 export const SITE_CONFIG = {
   brand: {
-    name: "[Nome da Clínica]",
-    tagline: "Estética Avançada",
+    name: "Clínica de Estética Avançada Dra. Vera Cordeiro",
+    shortName: "Dra. Vera Cordeiro",
+    tagline: "Estética Avançada · Centro de saúde e beleza",
+    category: "Centro de saúde e beleza",
     logoUrl: "",
-    metaTitle: "[Nome da Clínica] · Estética Avançada",
+    metaTitle:
+      "Estética Avançada em Belém · Dra. Vera Cordeiro | Ciência, Saúde e Beleza Natural",
     metaDescription:
-      "Clínica de estética avançada com protocolos individuais, tecnologias médicas e atendimento com hora marcada.",
+      "Clínica de Estética Avançada Dra. Vera Cordeiro em Belém e Capanema. Laser Lavieen, Botox, Bioestimuladores, Preenchimento, Exossomos e Harmonização Facial.",
   },
 
   colors: {
-    primary: "#BA9B6E",
-    primaryHover: "#A8895F",
-    primaryActive: "#96764F",
-    brown: "#45251A",
-    brownHover: "#5E3526",
-    beige: "#E3DCD2",
-    beigeSoft: "#F4F1EC",
-    champagne: "#E8E1D7",
-    sand: "#DCD2C5",
-    white: "#FEFEFE",
-    surface: "#F7F6F4",
-    border: "#EAE8E5",
-    text: "#252321",
-    textSecondary: "#3E3A36",
-    textMuted: "#55504B",
+    primary: "#C4A265",
+    primaryHover: "#B18E52",
+    primaryActive: "#8F6E39",
+    obsidian: "#15100D",
+    brown: "#2A1912",
+    brownHover: "#3B241B",
+    beige: "#E7DFD3",
+    beigeSoft: "#F6F1EA",
+    champagne: "#ECE2D2",
+    sand: "#DDD1C0",
+    white: "#FEFCF9",
+    surface: "#F9F6F1",
+    border: "#EAE2D7",
+    text: "#1F1814",
+    textSecondary: "#3E332C",
+    textMuted: "#5C4E45",
     error: "#B94A48",
-    success: "#506F55",
+    success: "#46694C",
   },
 
   contact: {
-    phoneDisplay: "[Telefone / WhatsApp]",
-    whatsappNumber: "5500000000000",
+    phoneDisplay: "(91) 98038-4099",
+    whatsappNumber: "5591980384099",
     whatsappDefaultMessage:
-      "Olá, gostaria de agendar uma avaliação e saber mais sobre os procedimentos.",
+      "Olá! Vim pelo site e gostaria de agendar uma avaliação.",
     whatsappFloatingLabel: "WhatsApp",
-    instagramHandle: "[@instagram_da_clinica]",
-    instagramUrl: "https://instagram.com",
-    email: "[contato@suaclinica.com.br]",
-    address: "Avenida Paulista, 1374, Bela Vista",
-    city: "[Cidade]",
-    cityState: "São Paulo/SP",
-    zipCode: "CEP 01310-100",
-    addressDetails: "Próximo ao Metrô Trianon-Masp",
+    instagramHandle: "@esteticadraveracordeiro",
+    instagramUrl: "https://www.instagram.com/esteticadraveracordeiro",
     coordinates: {
-      lat: -23.56318,
-      lng: -46.65409,
+      lat: -1.3699,
+      lng: -48.4464,
     },
-    hours: "[Dias e horários de atendimento]",
     googleMapsEmbedUrl:
-      "https://maps.google.com/maps?q=Avenida+Paulista,+1374+-+Bela+Vista,+Sao+Paulo+-+SP&t=&z=16&ie=UTF8&iwloc=&output=embed",
-    googleMapsLinkUrl:
-      "https://www.google.com/maps/search/?api=1&query=-23.56318,-46.65409",
+      "https://maps.google.com/maps?q=Parque+Office+Rodovia+Augusto+Montenegro+4300+Belem+PA&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    googleMapsDirectionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=-1.3699,-48.4464",
+    units: [
+      {
+        id: "belem",
+        city: "Belém",
+        label: "Unidade Belém · Parque Office",
+        placeName: "Parque Office",
+        address: "Rod. Augusto Montenegro, 43000 - Parque Verde",
+        complement: "Belém - PA · CEP 66635-110 · Plus Code: JHF5+HG",
+        directionsLabel: "Como chegar",
+        directionsUrl:
+          "https://www.google.com/maps/dir/?api=1&destination=-1.3699,-48.4464",
+      },
+      {
+        id: "capanema",
+        city: "Capanema",
+        label: "Unidade Capanema · Medicine Imagem",
+        placeName: "Medicine Imagem",
+        address: "Atendimento na Medicine Imagem · Capanema - PA",
+        complement: "Consulte endereço completo e agenda pelo WhatsApp",
+      },
+    ] as ClinicUnit[],
+    inclusionBadges: [
+      "Espaço que acolhe a comunidade LGBTQ+",
+      "Empresa de empreendedoras",
+    ],
   },
 
   legal: {
-    technicalResponsibleLabel: "Responsável Técnico:",
-    technicalResponsible: "[Nome do(a) Profissional · Registro Profissional]",
+    professionalTitle: "Dra. Vera Cordeiro · Biomédica Esteta, Mestra e Doutoranda",
     copyrightYear: "2026",
     copyrightText: "Todos os direitos reservados.",
   },
@@ -148,421 +213,417 @@ export const SITE_CONFIG = {
   navigation: {
     homeLabel: "Início",
     skipToContentLabel: "Ir para o conteúdo principal",
-    ctaLabel: "Quero agendar",
+    ctaLabel: "Agendar avaliação",
     links: [
       { label: "Procedimentos", href: "#servicos" },
-      { label: "Corporais", href: "#corporais" },
-      { label: "Resultados", href: "#resultados" },
+      { label: "Regenerativa e Corporais", href: "#corporais" },
+      { label: "Antes e Depois", href: "#resultados" },
       { label: "Sobre", href: "#sobre" },
-      { label: "Depoimentos", href: "#depoimentos" },
-      { label: "Dúvidas", href: "#faq" },
-      { label: "Contato", href: "#agendamento" },
+      { label: "Eventos", href: "#eventos" },
+      { label: "Localização", href: "#agendamento" },
     ] as NavLinkItem[],
   },
 
   hero: {
-    image: "/images/hero-estetica-desktop.webp",
-    imageMobile: "/images/hero-estetica-mobile.webp",
+    image: imagens.hero,
     imageAlt:
-      "Atendimento facial de estética avançada em consultório iluminado",
-    eyebrow: "Estética Facial e Corporal",
-    titleTemplate: "Estética facial e corporal em {city}",
+      "Dra. Vera Cordeiro realizando atendimento estético facial na Clínica de Estética Avançada",
+    eyebrow: "Centro de saúde e beleza · Belém e Capanema",
+    headline: "Ciência, saúde e beleza natural em cada detalhe",
     description:
-      "Você passa por uma avaliação, entende cada etapa e só então escolhe o que fazer.",
-    primaryCta: "Quero agendar",
+      "Clínica de Estética Avançada Dra. Vera Cordeiro. 9 anos de experiência unindo ciência, saúde e cuidado individual em cada atendimento.",
+    primaryCta: "Agendar avaliação",
     secondaryCta: "Conhecer procedimentos",
     stripItems: [
-      "Avaliação individual",
-      "Protocolos faciais e corporais",
-      "Atendimento com hora marcada",
+      "Biomédica Esteta, Mestra e Doutoranda",
+      "9 anos de experiência",
+      "Atendimento em Belém e Capanema",
     ],
   },
 
   services: {
-    title: "Procedimentos faciais e tecnologias",
-    ctaLabel: "Quero agendar",
+    eyebrow: "Procedimentos Faciais",
+    title: "Tecnologias e tratamentos para saúde e harmonia facial",
+    subtitle:
+      "Protocolos conduzidos após avaliação presencial para respeitar seus traços e a fisiologia da pele.",
+    ctaLabel: "Agendar avaliação",
     categories: [
-      "Todos",
-      "Faciais",
+      "Injetáveis",
+      "Regenerativos",
       "Tecnologias",
-      "Avaliação",
+      "Corporais",
+      "Todos",
     ] as ProcedureCategory[],
     items: [
       {
-        id: "harmonizacao-facial",
-        name: "Harmonização Facial",
-        category: "Faciais",
-        duration: "60 min",
+        id: "laser-lavieen",
+        name: "Laser Lavieen",
+        category: "Tecnologias",
         description:
-          "Conjunto de técnicas para equilibrar as proporções do rosto, mantendo os seus traços.",
-        highlight: "[Protocolo facial]",
-        image: imagens.harmonizacao,
-        imageAlt: "Procedimento de harmonização facial em consultório",
-        featured: true,
+          "Laser fracionado não ablativo voltado à uniformização de textura, poros e luminosidade da pele.",
+        image: imagens.lavieen,
+        imageAlt: "Procedimento com Laser Lavieen na Clínica Dra. Vera Cordeiro",
       },
       {
-        id: "toxina-botulinica",
-        name: "Toxina Botulínica (Botox)",
-        category: "Faciais",
-        duration: "30 min",
+        id: "bioestimulador-colageno",
+        name: "Bioestimulador de colágeno",
+        category: "Regenerativos",
         description:
-          "Suaviza as linhas de expressão da testa, entre as sobrancelhas e ao redor dos olhos.",
-        highlight: "",
-        image: imagens.toxina,
-        imageAlt: "Aplicação de toxina botulínica facial",
+          "Estímulo gradual da produção natural de colágeno para firmeza e sustentação facial.",
+        image: imagens.bioestimulador,
+        imageAlt: "Aplicação de bioestimulador de colágeno facial",
       },
       {
-        id: "preenchimento-labial-facial",
-        name: "Preenchimento Labial e Facial",
-        category: "Faciais",
-        duration: "45 min",
+        id: "botox",
+        name: "Botox",
+        category: "Injetáveis",
         description:
-          "Ácido hialurônico para devolver volume ou definir o contorno de lábios, olheiras, maçãs do rosto e queixo.",
-        highlight: "[Linha de preenchedores utilizada]",
+          "Aplicação de toxina botulínica para suavizar linhas de expressão preservando a naturalidade.",
+        image: imagens.botox,
+        imageAlt: "Aplicação de toxina botulínica na Clínica Dra. Vera Cordeiro",
+      },
+      {
+        id: "preenchimento",
+        name: "Preenchimento",
+        category: "Injetáveis",
+        description:
+          "Ácido hialurônico para reposição de volume e definição de contornos com equilíbrio.",
         image: imagens.preenchimento,
-        imageAlt: "Preenchimento labial e facial com ácido hialurônico",
-      },
-      {
-        id: "bioestimuladores-colageno",
-        name: "Bioestimuladores de Colágeno",
-        category: "Faciais",
-        duration: "50 min",
-        description:
-          "Estimulam a pele a produzir colágeno. Indicado para quem quer tratar flacidez leve a moderada no rosto ou no pescoço.",
-        highlight: "[Bioestimulador utilizado]",
-        image: imagens.bioestimuladores,
-        imageAlt: "Tratamento com bioestimuladores de colágeno",
+        imageAlt: "Preenchimento facial com ácido hialurônico",
       },
       {
         id: "skinbooster",
         name: "Skinbooster",
-        category: "Faciais",
-        duration: "40 min",
+        category: "Injetáveis",
         description:
-          "Hidratação profunda com ácido hialurônico fluido, indicada para melhorar a maciez e o viço de rosto, pescoço e colo.",
-        highlight: "Hidratação profunda",
+          "Hidratação injetável profunda para melhorar viço, elasticidade e maciez da pele.",
         image: imagens.skinbooster,
-        imageAlt: "Procedimento de hidratação profunda Skinbooster",
+        imageAlt: "Hidratação profunda com Skinbooster",
       },
       {
-        id: "limpeza-pele-peeling",
-        name: "Limpeza de Pele e Peeling",
-        category: "Faciais",
-        duration: "60 min",
+        id: "microagulhamento",
+        name: "Microagulhamento",
+        category: "Regenerativos",
         description:
-          "Higienização e renovação leve da pele, indicada para quem quer controlar oleosidade, poros e manchas superficiais.",
-        highlight: "[Ativos e peelings aplicados]",
-        image: imagens.limpeza,
-        imageAlt: "Limpeza de pele e peeling facial em consultório",
+          "Estímulo mecânico controlado para renovação cutânea, melhora de textura e cicatrizes.",
+        image: imagens.microagulhamento,
+        imageAlt: "Sessão de microagulhamento facial",
       },
       {
-        id: "ultraformer",
-        name: "Ultraformer / Ultrassom Microfocado",
+        id: "exossomos",
+        name: "Exossomos",
+        category: "Regenerativos",
+        description:
+          "Ativos biotecnológicos voltados à regeneração celular e recuperação da qualidade da pele.",
+        image: imagens.exossomos,
+        imageAlt: "Tratamento estético regenerativo com exossomos",
+      },
+      {
+        id: "face-lift-4d",
+        name: "Face Lift 4D",
         category: "Tecnologias",
-        duration: "60 min",
         description:
-          "Ultrassom focado para tratar flacidez no rosto e na papada, sem cirurgia.",
-        highlight: "[Equipamento e ponteiras disponíveis]",
-        image: imagens.ultraformer,
-        imageAlt: "Atendimento com ultrassom microfocado facial",
-        featured: true,
+          "Protocolo combinado para suporte estrutural e melhora global da firmeza facial.",
+        image: imagens.faceLift4d,
+        imageAlt: "Protocolo Face Lift 4D em consultório",
       },
       {
-        id: "laser",
-        name: "Plataformas a Laser",
-        category: "Tecnologias",
-        duration: "45 min",
+        id: "perfiloplastia",
+        name: "Perfiloplastia",
+        category: "Injetáveis",
         description:
-          "Aplicação de luz em sessão programada para tratar manchas, pequenos vasos, marcas de acne e irregularidades na pele.",
-        highlight: "[Modelo do laser]",
-        image: imagens.laser,
-        imageAlt: "Sessão com tecnologia a laser dermatológico",
+          "Planejamento harmônico do perfil facial considerando proporções de nariz, lábios e queixo.",
+        image: imagens.perfiloplastia,
+        imageAlt: "Avaliação e planejamento de perfiloplastia",
       },
       {
-        id: "avaliacao-protocolo",
-        name: "Avaliação + Protocolo Personalizado",
-        category: "Avaliação",
-        duration: "45 min",
+        id: "harmonizacao-facial",
+        name: "Harmonização facial",
+        category: "Injetáveis",
         description:
-          "Consulta presencial para examinar a pele, ouvir o que incomoda e definir a ordem mais segura de cuidados.",
-        highlight: "Plano individual",
-        image: imagens.avaliacao,
-        imageAlt: "Consulta de avaliação estética individual",
+          "Conjunto de técnicas individualizadas para equilibrar proporções mantendo sua identidade.",
+        image: imagens.harmonizacao,
+        imageAlt: "Harmonização facial respeitando os traços naturais",
       },
     ] as ProcedureItem[],
   },
 
   bodyTreatments: {
-    eyebrow: "Cuidados Corporais",
-    title: "Tratamentos corporais",
-    subtitleTemplate:
-      "Na {clinicName}, o atendimento corporal combina avaliação presencial e [equipamentos e tecnologias utilizados].",
-    featuredImage: imagens.corporalDestaque,
-    featuredImageAlt: "Atendimento de estética corporal",
-    ctaLabel: "Quero agendar",
+    eyebrow: "Estética Regenerativa e Corporais",
+    title: "Protocolos regenerativos e tratamentos corporais",
+    subtitle:
+      "Associações desenvolvidas para regeneração tecidual, qualidade da pele e cuidado corporal com acompanhamento profissional.",
+    featuredImage: imagens.regenerativaDestaque,
+    featuredImageAlt:
+      "Protocolos de estética regenerativa e cuidados corporais na Clínica Dra. Vera Cordeiro",
+    ctaLabel: "Agendar avaliação",
     items: [
       {
-        id: "emagrecimento-avancado",
-        name: "Emagrecimento avançado",
+        id: "microagulhamento-exossomos",
+        group: "Protocolos Regenerativos",
+        name: "Microagulhamento + Exossomos",
         description:
-          "Acompanhamento com associação de procedimentos voltado à redução de medidas e gordura localizada.",
+          "Associação entre indução percutânea controlada e exossomos para apoiar a renovação da pele.",
       },
       {
-        id: "celulite-estrias",
-        name: "Celulite e estrias",
+        id: "lavieen-exossomos",
+        group: "Protocolos Regenerativos",
+        name: "Lavieen + Exossomos",
         description:
-          "Combinação de recursos estéticos indicada para suavizar irregularidades e cicatrizes na pele corporal.",
+          "Combinação entre laser fracionado não ablativo e ativos regenerativos voltada à textura e ao viço.",
       },
       {
-        id: "drenagem-linfatica",
-        name: "Drenagem linfática",
+        id: "bioestimulador-corporal",
+        group: "Procedimentos Corporais",
+        name: "Bioestimulador de colágeno corporal",
         description:
-          "Técnica manual recomendada para aliviar retenção de líquidos, inchaço e desconforto circulatório.",
+          "Aplicação voltada à firmeza e sustentação cutânea em áreas corporais com flacidez leve a moderada.",
       },
       {
-        id: "radiofrequencia-corporal",
-        name: "Radiofrequência corporal",
+        id: "gordura-localizada",
+        group: "Procedimentos Corporais",
+        name: "Tratamentos para gordura localizada",
         description:
-          "Aquecimento controlado das camadas da pele indicado para regiões com flacidez após emagrecimento ou gestação.",
+          "Protocolos planejados após avaliação corporal para auxiliar na redução de medidas de forma segura.",
       },
       {
-        id: "depilacao-laser",
-        name: "Depilação a laser",
+        id: "pele-e-celulite",
+        group: "Procedimentos Corporais",
+        name: "Tratamentos para pele e celulite",
         description:
-          "Sessões programadas para redução gradual dos pelos em diferentes fototipos com [tecnologia de laser utilizada].",
+          "Abordagens combinadas para melhorar a uniformidade da pele e suavizar irregularidades do contorno.",
       },
-      {
-        id: "estetica-masculina",
-        name: "Estética masculina",
-        description:
-          "Protocolos faciais e corporais adaptados à espessura da pele e às queixas mais comuns do público masculino.",
-      },
-    ] as BodyTreatmentItem[],
+    ] as BodyProtocolItem[],
   },
 
   results: {
     mostrarAntesDepois: true,
-    title: "Antes e depois com foco em naturalidade",
+    eyebrow: "Antes e Depois · Galeria",
+    title: "Acompanhamento de evoluções e ambiente da clínica",
     subtitle:
-      "Registros fotográficos padronizados que acompanham a evolução em diferentes etapas do tratamento.",
+      "Registros reais de atendimentos clínicos comparando a evolução de cada protocolo e o ambiente da Dra. Vera Cordeiro.",
     beforeLabel: "Antes",
     afterLabel: "Depois",
-    disclaimer: "Os resultados variam de pessoa para pessoa.",
+    disclaimer: "Resultados podem variar de pessoa para pessoa.",
+    emptySlotLabel: "Espaço reservado para foto",
     cases: [
       {
-        id: "case-harmonizacao",
-        title: "Equilíbrio do rosto e contorno",
-        protocol: "Harmonização Facial · Bioestimuladores",
-        timeline: "[Prazo de acompanhamento]",
-        summary:
-          "Fotos padronizadas, no mesmo ângulo e com a mesma luz, para acompanhar a evolução.",
-        beforeImage: imagens.resultado1Antes,
-        beforeImageAlt:
-          "Registro antes do protocolo de Harmonização Facial e Bioestimuladores",
-        afterImage: imagens.resultado1Depois,
-        afterImageAlt:
-          "Registro depois do protocolo de Harmonização Facial e Bioestimuladores",
+        id: "case-bioestimulador-firmeza",
+        procedureLegend:
+          "Bioestimulador de colágeno · Firmeza e qualidade da pele",
+        description:
+          "Comparativo facial evidenciando melhora na firmeza, textura e sustentação do terço médio e inferior da face.",
+        combinedImage: imagens.resultado1,
+        combinedImageAlt:
+          "Antes e depois de bioestimulador de colágeno mostrando melhora de firmeza e contorno facial",
+        fitMode: "cover",
       },
       {
-        id: "case-ultraformer",
-        title: "Contorno mandibular e firmeza",
-        protocol: "Ultrassom Microfocado · Skinbooster",
-        timeline: "[Prazo de acompanhamento]",
-        summary:
-          "Registros feitos antes e após as sessões para acompanhar a firmeza do contorno do rosto e do pescoço.",
-        beforeImage: imagens.resultado2Antes,
-        beforeImageAlt:
-          "Registro antes do protocolo de Ultrassom Microfocado e Skinbooster",
-        afterImage: imagens.resultado2Depois,
-        afterImageAlt:
-          "Registro depois do protocolo de Ultrassom Microfocado e Skinbooster",
+        id: "case-botox-olhos",
+        procedureLegend: "Botox · Região ao redor dos olhos",
+        description:
+          "Suavização das linhas de expressão periorbitais após marcação anatômica individualizada, preservando a naturalidade do olhar.",
+        combinedImage: imagens.resultado2,
+        combinedImageAlt:
+          "Antes e depois de toxina botulínica na região dos olhos com marcação clínica",
+        fitMode: "cover",
       },
       {
-        id: "case-laser",
-        title: "Textura e uniformização do tom",
-        protocol: "Laser · Peeling Facial",
-        timeline: "[Número de sessões]",
-        summary:
-          "Imagens comparativas em condições iguais de luz para observar a textura e o tom da pele.",
-        beforeImage: imagens.resultado3Antes,
-        beforeImageAlt:
-          "Registro antes do protocolo de Laser e Peeling Facial",
-        afterImage: imagens.resultado3Depois,
-        afterImageAlt:
-          "Registro depois do protocolo de Laser e Peeling Facial",
+        id: "case-botox-testa",
+        procedureLegend: "Botox · Linhas de expressão na testa",
+        description:
+          "Acompanhamento antes e depois na região frontal, promovendo suavização das linhas e aspecto mais descansado.",
+        combinedImage: imagens.resultado3,
+        combinedImageAlt:
+          "Antes e depois de toxina botulínica na região da testa",
+        fitMode: "cover",
+      },
+      {
+        id: "case-preenchimento-harmonizacao",
+        procedureLegend:
+          "Preenchimento e Harmonização facial · Olheiras e sulcos",
+        description:
+          "Registro comparativo com foco em sustentação da região infraorbital, suavização de sulcos e equilíbrio facial.",
+        combinedImage: imagens.resultado4,
+        combinedImageAlt:
+          "Antes e depois de preenchimento e harmonização facial em região de olheiras e sulcos",
+        fitMode: "contain",
       },
     ] as ResultCase[],
+    galleryHeading: "Espaço e atendimento",
+    galleryPhotos: [
+      {
+        id: "gal-consultorio",
+        src: imagens.galeria1,
+        alt: "Sala de atendimento da Clínica Dra. Vera Cordeiro em Belém",
+        caption: "Consultório preparado para atendimentos individuais",
+      },
+      {
+        id: "gal-atendimento",
+        src: imagens.galeria2,
+        alt: "Procedimento facial conduzido com protocolos de biossegurança",
+        caption: "Atendimento presencial com rigor técnico e acolhimento",
+      },
+      {
+        id: "gal-profissional",
+        src: imagens.galeria3,
+        alt: "Dra. Vera Cordeiro no consultório da clínica",
+        caption: "Dra. Vera Cordeiro · Biomédica Esteta, Mestra e Doutoranda",
+      },
+    ] as GalleryPhoto[],
   },
 
   about: {
-    eyebrow: "Sobre nós",
-    title: "Atendimento com tempo para ouvir você",
-    descriptionTemplate:
-      "A {clinicName} atende pacientes que buscam procedimentos faciais e corporais feitos sem pressa, com explicações claras sobre cada etapa, indicações reais e limites seguros de cada técnica.",
+    eyebrow: "Sobre a Especialista",
+    title: "Ciência, saúde e beleza natural em cada atendimento",
+    description:
+      "A Clínica de Estética Avançada Dra. Vera Cordeiro reúne 9 anos de experiência em um trabalho pautado por base científica, escuta atenta e respeito à individualidade. Com atendimento presencial em Belém e Capanema, cada plano é construído após avaliação cuidadosa para promover saúde da pele e beleza natural.",
     pillars: [
-      "[Protocolos e marcas utilizadas nos atendimentos].",
-      "[Equipamentos com registro na ANVISA e manutenção periódica].",
-      "Atendimento com hora marcada e retorno de acompanhamento após o procedimento.",
+      "9 anos de experiência em estética avançada.",
+      "Formação continuada: Biomédica Esteta, Mestra e Doutoranda.",
+      "Atendimento presencial nas unidades de Belém e Capanema.",
     ],
     mainImage: imagens.sobre,
-    mainImageAlt: "Ambiente de atendimento",
+    mainImageAlt:
+      "Atendimento estético facial na Clínica Dra. Vera Cordeiro",
     detailImage: imagens.sobreDetalhe,
-    detailImageAlt: "Detalhe da recepção e consultório",
+    detailImageAlt:
+      "Ambiente clínico da Clínica de Estética Avançada Dra. Vera Cordeiro",
     metrics: [
       {
-        id: "years",
-        value: "[+X] anos",
-        label: "De experiência em estética",
+        id: "experience",
+        value: "9 anos",
+        label: "De experiência unindo ciência, saúde e beleza natural",
       },
       {
-        id: "patients",
-        value: "[+X] atendimentos",
-        label: "Realizados com acompanhamento",
+        id: "units",
+        value: "2 unidades",
+        label: "Atendimento presencial em Belém e Capanema",
       },
       {
-        id: "custom",
-        value: "[X]%",
-        label: "Protocolos planejados caso a caso",
+        id: "academic",
+        value: "Mestra e Doutoranda",
+        label: "Qualificação acadêmica aplicada à Biomedicina Estética",
       },
     ] as AboutMetric[],
     professional: {
-      eyebrow: "Responsável Técnica",
+      eyebrow: "Responsável pelo Atendimento",
       image: imagens.profissional,
-      imageAlt: "Foto da profissional responsável",
-      name: "[Nome]",
-      credentials: "[Formação/Registro]",
-      bio: "[Mini-bio curta de até 3 linhas apresentando a formação acadêmica, área de atuação em estética facial e corporal e a forma de atendimento adotada nas consultas.]",
+      imageAlt: "Dra. Vera Cordeiro — Biomédica Esteta, Mestra e Doutoranda",
+      name: "Dra. Vera Cordeiro",
+      credentials: "Biomédica Esteta, Mestra e Doutoranda",
+      bio: "Com 9 anos de experiência na área, a Dra. Vera Cordeiro conduz avaliações individuais em Belém e Capanema, unindo ciência, saúde e beleza natural para indicar os procedimentos mais adequados a cada pessoa.",
     },
   },
 
-  testimonials: {
-    title: "Relatos de pacientes atendidas",
+  events: {
+    eyebrow: "Eventos e Novidades",
+    title: "Encontros científicos, atualizações e novidades",
     subtitle:
-      "Comentários compartilhados sobre o atendimento na recepção, a consulta de avaliação e o pós-procedimento.",
+      "Participações da Dra. Vera Cordeiro em encontros científicos, atualizações clínicas e programação da clínica.",
+    ctaLabel: "Saber mais no WhatsApp",
     items: [
       {
-        id: "dep-1",
-        patientName: "[Nome da paciente]",
-        procedure: "[Procedimento realizado]",
-        quote:
-          "[Depoimento real em destaque sobre como foi a consulta de avaliação, o cuidado durante a sessão e a percepção após o procedimento.]",
-        featured: true,
+        id: "jantar-cientifico-rennorte-allur-2026",
+        date: "28/11/2026",
+        title: "Jantar Científico · Rennorte / Allur",
+        subtitle: "Atualização científica e encontro entre profissionais",
+        description:
+          "Participação da Dra. Vera Cordeiro no Jantar Científico promovido pela Rennorte em parceria com a Allur Medical, reunindo atualização sobre ácido hialurônico, troca clínica e novidades em estética avançada.",
+        photos: [
+          {
+            src: imagens.eventoJantar1,
+            alt: "Dra. Vera Cordeiro e colegas durante o Jantar Científico Rennorte / Allur em 28/11/2026",
+          },
+          {
+            src: imagens.eventoJantar2,
+            alt: "Dra. Vera Cordeiro em encontro científico da Rennorte e Allur",
+          },
+          {
+            src: imagens.eventoJantar3,
+            alt: "Dra. Vera Cordeiro e profissionais convidadas no Jantar Científico 2026",
+          },
+          {
+            src: imagens.eventoJantar4,
+            alt: "Apresentação científica sobre ácido hialurônico Finahfil da Allur Medical",
+          },
+          {
+            src: imagens.eventoJantar5,
+            alt: "Palestra técnica realizada durante o Jantar Científico Rennorte / Allur",
+          },
+        ],
       },
-      {
-        id: "dep-2",
-        patientName: "[Nome da paciente]",
-        procedure: "[Procedimento realizado]",
-        quote:
-          "[Depoimento real comentando a clareza nas orientações e o acompanhamento nos dias seguintes.]",
-      },
-      {
-        id: "dep-3",
-        patientName: "[Nome da paciente]",
-        procedure: "[Procedimento realizado]",
-        quote:
-          "[Depoimento real relatando o conforto no consultório e o respeito às características naturais.]",
-      },
-    ] as TestimonialItem[],
+    ] as EventItem[],
   },
 
   faq: {
     title: "Perguntas frequentes",
     subtitle:
-      "Respostas diretas sobre dor, recuperação, prazos, valores, avaliação presencial e segurança dos insumos.",
+      "Esclarecimentos sobre avaliação presencial, cuidados e segurança dos atendimentos.",
     items: [
-      {
-        id: "faq-dor",
-        question: "Os procedimentos causam dor?",
-        answer:
-          "A sensibilidade varia conforme a região tratada, mas aplicamos anestésico tópico antes das sessões e utilizamos técnicas de conforto para reduzir o incômodo ao mínimo.",
-      },
-      {
-        id: "faq-recuperacao",
-        question: "Como é a recuperação após o atendimento?",
-        answer:
-          "A maior parte dos procedimentos permite voltar à rotina no mesmo dia, com recomendações simples como evitar sol direto ou esforço físico intenso nas primeiras horas.",
-      },
-      {
-        id: "faq-resultados",
-        question: "Quando aparecem os resultados e quanto tempo duram?",
-        answer:
-          "Algumas técnicas trazem mudanças visíveis logo após a sessão, enquanto bioestimuladores e tecnologias agem gradualmente ao longo de semanas, sempre variando conforme o organismo.",
-      },
-      {
-        id: "faq-valores",
-        question: "Como funcionam os valores e as formas de pagamento?",
-        answer:
-          "Os valores dependem da quantidade de sessões e produtos indicados para o seu caso, por isso o orçamento completo e [as formas de pagamento aceitas] são informados na avaliação.",
-      },
       {
         id: "faq-avaliacao",
         question: "Como funciona a avaliação presencial?",
         answer:
-          "Na consulta inicial avaliamos seu histórico de saúde, analisamos a pele ou região corporal em detalhe e definimos juntos o plano de tratamento mais adequado.",
+          "Na consulta inicial conversamos sobre seus objetivos e histórico de saúde, avaliamos a pele ou região corporal e definimos juntas o plano mais adequado.",
+      },
+      {
+        id: "faq-unidades",
+        question: "Em quais cidades a Dra. Vera Cordeiro atende?",
+        answer:
+          "Os atendimentos são realizados em Belém, no Parque Office (Rod. Augusto Montenegro, 43000 - Parque Verde), e em Capanema, na Medicine Imagem.",
+      },
+      {
+        id: "faq-valores",
+        question: "Como são informados os valores dos procedimentos?",
+        answer:
+          "O investimento varia conforme os procedimentos e o número de sessões indicados para cada caso. Todas as orientações são apresentadas após a avaliação.",
       },
       {
         id: "faq-seguranca",
-        question: "Os produtos e aparelhos têm procedência garantida?",
+        question: "Os procedimentos seguem critérios de segurança?",
         answer:
-          "Trabalhamos com [marcas e fornecedores selecionados], insumos com registro na ANVISA e equipamentos calibrados periodicamente conforme normas sanitárias.",
+          "Sim. Os protocolos utilizam produtos regularizados pela ANVISA, equipamentos revisados e normas rigorosas de biossegurança.",
+      },
+      {
+        id: "faq-resultados",
+        question: "Em quanto tempo é possível observar mudanças?",
+        answer:
+          "O tempo de resposta varia conforme a técnica escolhida e o organismo de cada pessoa. Protocolos de estímulo de colágeno e regeneração agem de forma gradual.",
       },
     ] as FaqItem[],
   },
 
   booking: {
-    eyebrow: "Agendamento",
-    title: "Marque sua avaliação presencial",
+    eyebrow: "Localização e Contato",
+    title: "Agende sua avaliação em Belém ou Capanema",
     subtitle:
-      "Envie seus dados pelo formulário para iniciar a conversa com a recepção pelo WhatsApp.",
-    instagramButtonLabel: "Ver Instagram",
-    contactLabels: {
-      phone: "Telefone e WhatsApp",
-      address: "Endereço",
-      hours: "Horário de Atendimento",
-    },
-    formTitle: "Solicitar horário",
+      "Escolha sua unidade e fale diretamente pelo WhatsApp da clínica.",
+    instagramButtonLabel: "Instagram @esteticadraveracordeiro",
+    whatsappDirectLabel: "Agendar pelo WhatsApp",
+    formTitle: "Agendar pelo WhatsApp",
     formSubtitle:
-      "Os campos abaixo montam a mensagem pronta para você enviar pelo WhatsApp.",
-    submitLabel: "Falar no WhatsApp",
+      "Escolha o procedimento e a unidade desejada (e, se quiser, informe seu nome) para abrir o WhatsApp com sua mensagem já pronta.",
+    submitLabel: "Ir direto para o WhatsApp",
     fieldLabels: {
-      name: "Nome completo",
-      namePlaceholder: "Seu nome completo",
-      phone: "WhatsApp para retorno",
-      phonePlaceholder: "(00) 00000-0000",
+      name: "Seu nome (opcional)",
+      namePlaceholder: "Como prefere ser chamada(o)?",
+      phone: "Seu WhatsApp (opcional)",
+      phonePlaceholder: "(91) 90000-0000",
       procedure: "Procedimento de interesse",
-      procedureGroupFacial: "Procedimentos Faciais e Tecnologias",
-      procedureGroupBody: "Tratamentos Corporais",
-      period: "Preferência de horário",
-      notes: "Objetivos ou observações (opcional)",
-      notesPlaceholder:
-        "Conte o que gostaria de avaliar na consulta ou os melhores dias da semana.",
+      procedureGroupFacial: "Procedimentos Faciais",
+      procedureGroupBody: "Estética Regenerativa e Corporais",
+      unit: "Unidade preferida",
     },
-    validationMessages: {
-      invalidName: "Informe seu nome completo para enviar a mensagem.",
-      invalidPhone:
-        "Informe um número de telefone ou WhatsApp válido com DDD.",
-    },
-    confirmation: {
-      title: "Mensagem pronta para envio no WhatsApp",
-      description: "Se a janela não abrir sozinha, use o botão abaixo.",
-      greetingTemplate: "Olá, gostaria de agendar uma avaliação na {clinicName}.",
-    },
-    periods: [
-      "Manhã (09h às 12h)",
-      "Tarde (12h às 17h)",
-      "Noite (17h às 20h)",
-    ],
   },
 
   footer: {
     description:
-      "Protocolos faciais e corporais com acompanhamento e hora marcada.",
+      "Centro de saúde e beleza com 9 anos de experiência unindo ciência, saúde e beleza natural em Belém e Capanema.",
     navHeading: "Navegação",
+    unitsHeading: "Unidades",
     contactHeading: "Contato",
-    serviceHeading: "Atendimento",
-    instagramPrefix: "Instagram:",
-    whatsappButtonLabel: "Falar no WhatsApp",
-    whatsappMessageTemplate:
-      "Olá, gostaria de mais informações sobre os procedimentos da {clinicName}.",
+    instagramPrefix: "Instagram",
+    whatsappButtonLabel: "Agendar avaliação",
   },
 };

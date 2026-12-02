@@ -1,15 +1,10 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Instagram, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "../config";
 
-interface HeaderProps {
-  onQuickBook: () => void;
-}
-
-export function Header({ onQuickBook }: HeaderProps) {
+export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [logoFailed, setLogoFailed] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -21,55 +16,39 @@ export function Header({ onQuickBook }: HeaderProps) {
   }, []);
 
   const closeMenu = () => setMobileMenuOpen(false);
-  const { brand, navigation, results } = SITE_CONFIG;
+  const { brand, contact, navigation, results } = SITE_CONFIG;
   const visibleLinks = navigation.links.filter(
     (link) => results.mostrarAntesDepois || link.href !== "#resultados"
   );
 
-  const handleBookAction = () => {
-    closeMenu();
-    onQuickBook();
-  };
+  const solidHeader = isScrolled || mobileMenuOpen;
 
   return (
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
-        isScrolled || mobileMenuOpen
-          ? "bg-[var(--color-white)]/95 backdrop-blur-sm border-b border-[var(--color-border)]"
-          : "bg-transparent"
+        solidHeader
+          ? "bg-[var(--color-white)]/96 backdrop-blur-sm border-b border-[var(--color-border)]"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="w-[min(100%-32px,1200px)] mx-auto h-16 flex items-center justify-between gap-2 sm:gap-6">
+      <div className="w-[min(100%-32px,1240px)] mx-auto h-18 flex items-center justify-between gap-3 sm:gap-5">
         <a
           href="#topo"
-          className={`flex items-center gap-2 text-[18px] sm:text-[22px] font-semibold tracking-[-0.01em] font-serif-display whitespace-nowrap shrink-0 truncate max-w-[165px] sm:max-w-none rounded-sm transition-colors ${
-            isScrolled || mobileMenuOpen
+          className={`flex items-center text-[19px] sm:text-[21px] font-semibold tracking-[-0.01em] font-serif-display whitespace-nowrap shrink-0 rounded-sm transition-colors ${
+            solidHeader
               ? "text-[var(--color-text)]"
-              : "text-[var(--color-white)]"
+              : "text-[var(--color-white)] [text-shadow:0_1px_10px_rgba(18,12,9,0.75)]"
           }`}
         >
-          {brand.logoUrl && !logoFailed ? (
-            <img
-              src={brand.logoUrl}
-              alt={brand.name}
-              width={140}
-              height={36}
-              decoding="async"
-              referrerPolicy="no-referrer"
-              onError={() => setLogoFailed(true)}
-              className="h-9 w-auto object-contain"
-            />
-          ) : (
-            <span className="truncate">{brand.name}</span>
-          )}
+          <span>{brand.shortName}</span>
         </a>
 
         <nav
           aria-label="Navegação principal"
-          className={`hidden lg:flex items-center gap-6 text-[14px] transition-colors ${
-            isScrolled
+          className={`hidden xl:flex items-center gap-5 text-[14px] transition-colors ${
+            solidHeader
               ? "text-[var(--color-text-secondary)]"
-              : "text-[var(--color-beige-soft)]/95"
+              : "text-[var(--color-white)] font-medium [text-shadow:0_1px_10px_rgba(18,12,9,0.8)]"
           }`}
         >
           {visibleLinks.map((link) => (
@@ -77,7 +56,7 @@ export function Header({ onQuickBook }: HeaderProps) {
               key={link.href}
               href={link.href}
               className={`py-2 hover:underline underline-offset-4 decoration-[var(--color-primary)] transition-colors whitespace-nowrap shrink-0 ${
-                isScrolled
+                solidHeader
                   ? "hover:text-[var(--color-text)]"
                   : "hover:text-[var(--color-white)]"
               }`}
@@ -87,20 +66,20 @@ export function Header({ onQuickBook }: HeaderProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <a
-            href="#agendamento"
-            onClick={(e) => {
-              e.preventDefault();
-              handleBookAction();
-            }}
-            className={`inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-5 py-2 rounded-full text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
-              isScrolled || mobileMenuOpen
-                ? "bg-[var(--color-brown)] text-[var(--color-white)] hover:bg-[var(--color-brown-hover)]"
-                : "bg-[var(--color-champagne)] text-[var(--color-text)] hover:bg-[var(--color-white)]"
+            href={contact.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Instagram ${contact.instagramHandle}`}
+            title={`Instagram ${contact.instagramHandle}`}
+            className={`hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors shrink-0 ${
+              solidHeader
+                ? "border-[var(--color-sand)] text-[var(--color-brown)] hover:border-[var(--color-primary)] hover:bg-[var(--color-beige-soft)]"
+                : "border-[var(--color-white)]/45 text-[var(--color-white)] bg-[#15100D]/28 hover:bg-[#15100D]/50"
             }`}
           >
-            {navigation.ctaLabel}
+            <Instagram className="w-4 h-4" aria-hidden="true" />
           </a>
 
           <button
@@ -109,10 +88,10 @@ export function Header({ onQuickBook }: HeaderProps) {
             aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
-            className={`lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border transition-colors ${
-              isScrolled || mobileMenuOpen
+            className={`xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border transition-colors ${
+              solidHeader
                 ? "border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-surface)]"
-                : "border-[var(--color-white)]/35 text-[var(--color-white)] bg-[var(--color-text)]/30 hover:bg-[var(--color-text)]/45"
+                : "border-[var(--color-primary)]/40 text-[var(--color-white)] bg-[#15100D]/45 hover:bg-[#15100D]/70"
             }`}
           >
             {mobileMenuOpen ? (
@@ -127,7 +106,7 @@ export function Header({ onQuickBook }: HeaderProps) {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden border-t border-[var(--color-border)] bg-[var(--color-white)] px-5 py-4 space-y-3 shadow-md"
+          className="xl:hidden border-t border-[var(--color-border)] bg-[var(--color-white)] px-5 py-4 space-y-3 shadow-md"
         >
           <nav
             aria-label="Menu de navegação móvel"
@@ -144,16 +123,19 @@ export function Header({ onQuickBook }: HeaderProps) {
               </a>
             ))}
           </nav>
-          <a
-            href="#agendamento"
-            onClick={(e) => {
-              e.preventDefault();
-              handleBookAction();
-            }}
-            className="w-full inline-flex items-center justify-center min-h-[46px] px-5 py-2.5 rounded-full bg-[var(--color-brown)] text-[var(--color-white)] text-[15px] font-medium"
-          >
-            {navigation.ctaLabel}
-          </a>
+
+          <div className="pt-1 flex">
+            <a
+              href={contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-full border border-[var(--color-sand)] text-[var(--color-brown)] text-[14px] font-medium"
+            >
+              <Instagram className="w-4 h-4" aria-hidden="true" />
+              <span>{contact.instagramHandle}</span>
+            </a>
+          </div>
         </div>
       )}
     </header>

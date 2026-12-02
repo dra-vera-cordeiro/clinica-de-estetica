@@ -15,6 +15,7 @@ const MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as
 
 function ClinicPinMarker() {
   const { brand, contact } = SITE_CONFIG;
+  const belemUnit = contact.units[0];
   const [infoOpen, setInfoOpen] = useState(true);
   const [markerRef, marker] = useAdvancedMarkerRef();
 
@@ -23,7 +24,7 @@ function ClinicPinMarker() {
       <AdvancedMarker
         ref={markerRef}
         position={contact.coordinates}
-        title={brand.name}
+        title={brand.shortName}
         onClick={() => setInfoOpen((prev) => !prev)}
       >
         <Pin
@@ -36,19 +37,21 @@ function ClinicPinMarker() {
       {infoOpen && marker && (
         <InfoWindow
           anchor={marker}
-          maxWidth={240}
+          maxWidth={250}
           onCloseClick={() => setInfoOpen(false)}
         >
-          <div className="p-0.5 text-[#252321]">
+          <div className="p-0.5 text-[#1F1814]">
             <p className="text-[13px] font-semibold leading-snug">
-              {brand.name}
+              {brand.shortName} · {belemUnit.placeName}
             </p>
-            <p className="text-[12px] text-[#3E3A36] mt-0.5 leading-snug">
-              {contact.address}
+            <p className="text-[12px] text-[#3E332C] mt-0.5 leading-snug">
+              {belemUnit.address}
             </p>
-            <p className="text-[11px] text-[#55504B] mt-0.5">
-              {contact.cityState} · {contact.zipCode}
-            </p>
+            {belemUnit.complement && (
+              <p className="text-[11px] text-[#5C4E45] mt-0.5">
+                {belemUnit.complement}
+              </p>
+            )}
           </div>
         </InfoWindow>
       )}
@@ -58,6 +61,7 @@ function ClinicPinMarker() {
 
 export function ClinicLocationMap() {
   const { brand, contact } = SITE_CONFIG;
+  const belemUnit = contact.units[0];
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
 
@@ -112,7 +116,7 @@ export function ClinicLocationMap() {
           </APIProvider>
         ) : (
           <iframe
-            title={`${brand.name} — ${contact.address}`}
+            title={`${brand.name} — ${belemUnit.address}`}
             src={contact.googleMapsEmbedUrl}
             loading="lazy"
             allowFullScreen

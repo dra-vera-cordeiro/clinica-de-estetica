@@ -1,49 +1,16 @@
-import { lazy, Suspense, useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Header } from "./components/Header";
 import { HeroSection } from "./components/HeroSection";
-import { SITE_CONFIG } from "./config";
-
-const ServicesSection = lazy(() =>
-  import("./components/ServicesSection").then((m) => ({
-    default: m.ServicesSection,
-  }))
-);
-const BodyTreatmentsSection = lazy(() =>
-  import("./components/BodyTreatmentsSection").then((m) => ({
-    default: m.BodyTreatmentsSection,
-  }))
-);
-const ResultsSection = lazy(() =>
-  import("./components/ResultsSection").then((m) => ({
-    default: m.ResultsSection,
-  }))
-);
-const AboutSection = lazy(() =>
-  import("./components/AboutSection").then((m) => ({
-    default: m.AboutSection,
-  }))
-);
-const TestimonialsSection = lazy(() =>
-  import("./components/TestimonialsSection").then((m) => ({
-    default: m.TestimonialsSection,
-  }))
-);
-const FaqSection = lazy(() =>
-  import("./components/FaqSection").then((m) => ({ default: m.FaqSection }))
-);
-const BookingSection = lazy(() =>
-  import("./components/BookingSection").then((m) => ({
-    default: m.BookingSection,
-  }))
-);
-const Footer = lazy(() =>
-  import("./components/Footer").then((m) => ({ default: m.Footer }))
-);
-const WhatsAppFloatingButton = lazy(() =>
-  import("./components/WhatsAppFloatingButton").then((m) => ({
-    default: m.WhatsAppFloatingButton,
-  }))
-);
+import { ServicesSection } from "./components/ServicesSection";
+import { BodyTreatmentsSection } from "./components/BodyTreatmentsSection";
+import { ResultsSection } from "./components/ResultsSection";
+import { AboutSection } from "./components/AboutSection";
+import { EventsSection } from "./components/EventsSection";
+import { FaqSection } from "./components/FaqSection";
+import { BookingSection } from "./components/BookingSection";
+import { Footer } from "./components/Footer";
+import { WhatsAppFloatingButton } from "./components/WhatsAppFloatingButton";
+import { SITE_CONFIG, imagens } from "./config";
 
 export default function App() {
   const [selectedProcedure, setSelectedProcedure] = useState<string>(
@@ -56,32 +23,46 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const urls = Array.from(
+      new Set(
+        Object.values(imagens)
+          .map((src) => src.trim())
+          .filter(Boolean)
+      )
+    );
+
+    const preloadedImages = urls.map((src) => {
+      const img = new Image();
+      img.decoding = "sync";
+      (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority =
+        "high";
+      img.src = src;
+      return img;
+    });
+
+    return () => {
+      preloadedImages.length = 0;
+    };
+  }, []);
+
+  useEffect(() => {
     const onQuotaExceeded = () => setMapsQuotaExceeded(true);
     window.addEventListener("gmp-quota-exceeded", onQuotaExceeded);
     return () =>
       window.removeEventListener("gmp-quota-exceeded", onQuotaExceeded);
   }, []);
 
-  const scrollToBooking = (procedureName?: string) => {
-    if (procedureName) {
-      setSelectedProcedure(procedureName);
-    }
+  const handleSelectProcedure = (procedureName: string) => {
+    setSelectedProcedure(procedureName);
     const el = document.getElementById("agendamento");
     el?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleQuickBook = () => {
-    scrollToBooking();
-  };
-
-  const handleSelectProcedure = (procedureName: string) => {
-    scrollToBooking(procedureName);
   };
 
   const themeVars = {
     "--color-primary": SITE_CONFIG.colors.primary,
     "--color-primary-hover": SITE_CONFIG.colors.primaryHover,
     "--color-primary-active": SITE_CONFIG.colors.primaryActive,
+    "--color-obsidian": SITE_CONFIG.colors.obsidian,
     "--color-brown": SITE_CONFIG.colors.brown,
     "--color-brown-hover": SITE_CONFIG.colors.brownHover,
     "--color-beige": SITE_CONFIG.colors.beige,
@@ -127,29 +108,24 @@ export default function App() {
         </div>
       )}
 
-      <Header onQuickBook={handleQuickBook} />
+      <Header />
 
       <main id="conteudo-principal" className="flex-1">
-        <HeroSection onQuickBook={handleQuickBook} />
-
-        <Suspense fallback={<div className="min-h-[480px]" aria-hidden="true" />}>
-          <ServicesSection onSelectProcedure={handleSelectProcedure} />
-          <BodyTreatmentsSection onSelectProcedure={handleSelectProcedure} />
-          <ResultsSection />
-          <AboutSection />
-          <TestimonialsSection />
-          <FaqSection />
-          <BookingSection
-            selectedProcedure={selectedProcedure}
-            onProcedureChange={setSelectedProcedure}
-          />
-        </Suspense>
+        <HeroSection />
+        <ServicesSection onSelectProcedure={handleSelectProcedure} />
+        <BodyTreatmentsSection onSelectProcedure={handleSelectProcedure} />
+        <ResultsSection />
+        <AboutSection />
+        <EventsSection />
+        <FaqSection />
+        <BookingSection
+          selectedProcedure={selectedProcedure}
+          onProcedureChange={setSelectedProcedure}
+        />
       </main>
 
-      <Suspense fallback={null}>
-        <Footer />
-        <WhatsAppFloatingButton />
-      </Suspense>
+      <Footer />
+      <WhatsAppFloatingButton />
     </div>
   );
 }
