@@ -39,6 +39,74 @@ export const imagens = {
     "/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.19.09_PM_08be35a9.jpeg",
   eventoJantar5:
     "/assets/aistudio/WhatsApp_Image_2026-12-02_at_12.19.08_PM__2__1f4214b0.jpeg",
+  eventoCapanema1:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.05_PM__1__00905428.jpeg",
+  eventoCapanema2:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.04_PM_279ef4ec.jpeg",
+  eventoCapanema3:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.12_PM_6514566f.jpeg",
+  eventoCapanema4:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.04_PM__1__dc92a068.jpeg",
+  eventoCapanema5:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.01_PM__1__80966f6a.jpeg",
+  eventoCapanema6:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.01_PM__2__54d3849a.jpeg",
+  eventoCapanema7:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.01_PM_268f487c.jpeg",
+  eventoCapanema8:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.02_PM_1cbf2caf.jpeg",
+  eventoCapanema9:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.03_PM__1__f89ef242.jpeg",
+  eventoCapanema10:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.05_PM_221d6ce9.jpeg",
+  eventoRennova1:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.29_PM__1__1f6dae0c.jpeg",
+  eventoRennova2:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.30_PM__1__acc50725.jpeg",
+  eventoRennova3:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.30_PM_34793673.jpeg",
+  eventoCimed1:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.31_PM_b0bb863f.jpeg",
+  eventoCimed2:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.32_PM_7b18da4e.jpeg",
+  eventoCimed3:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.33_PM_d8f97132.jpeg",
+  eventoCimed4:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.33_PM__1__6602ff1b.jpeg",
+  eventoCimed5:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.32_PM__1__aca757f1.jpeg",
+  eventoCimed6:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.32_PM__2__b6519ac3.jpeg",
+  eventoCimed7:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.34_PM_679b0f32.jpeg",
+  eventoCircuito1:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.37_PM_4f636aef.jpeg",
+  eventoCircuito2:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.34_PM_34c5b72f.jpeg",
+  eventoCircuito3:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.34_PM__1__69f3c2b7.jpeg",
+  eventoCircuito4:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.35_PM_cb4436d0.jpeg",
+  eventoCircuito5:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.36_PM_012b07c5.jpeg",
+  eventoCircuito6:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.35_PM__1__5998c175.jpeg",
+  eventoCircuito7:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.36_PM__1__0361c48b.jpeg",
+  eventoPdo1:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.37_PM_4be9d44d.jpeg",
+  eventoPdo2:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.38_PM__1__1e5c7442.jpeg",
+  eventoPdo3:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.39_PM_1c73eefa.jpeg",
+  eventoPdo4:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.37_PM__1__7753496f.jpeg",
+  eventoPdo5:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.38_PM_862b9005.jpeg",
+  eventoPdo6:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.39_PM__1__a40d3030.jpeg",
+  eventoPdo7:
+    "/assets/aistudio/WhatsApp_Image_2026-12-02_at_2.32.40_PM_63bee9d8.jpeg",
 };
 
 export type ProcedureCategory =
@@ -550,6 +618,192 @@ export const SITE_CONFIG = {
           {
             src: imagens.eventoJantar5,
             alt: "Palestra técnica realizada durante o Jantar Científico Rennorte / Allur",
+          },
+        ],
+      },
+      {
+        id: "ultraformer-bb-laser-capanema-pa",
+        date: "Capanema - PA · Edição Especial",
+        title: "Ultraformer & BB Laser · Capanema - PA",
+        subtitle: "Dia de tecnologias avançadas e atendimento na Medicine Imagem",
+        description:
+          "Programação especial realizada em Capanema - PA com atendimentos presenciais dedicados às tecnologias Ultraformer e BB Laser, unindo planejamento individualizado, acolhimento e protocolos para firmeza e qualidade da pele.",
+        photos: [
+          {
+            src: imagens.eventoCapanema1,
+            alt: "Dra. Vera Cordeiro realizando aplicação com ponteira Ultraformer MPT em Capanema - PA",
+          },
+          {
+            src: imagens.eventoCapanema2,
+            alt: "Atendimento clínico com tecnologia Ultraformer na unidade de Capanema",
+          },
+          {
+            src: imagens.eventoCapanema3,
+            alt: "Marcação anatômica facial prévia ao protocolo com Ultraformer",
+          },
+          {
+            src: imagens.eventoCapanema4,
+            alt: "Dra. Vera Cordeiro conduzindo avaliação facial em Capanema - PA",
+          },
+          {
+            src: imagens.eventoCapanema5,
+            alt: "Dra. Vera Cordeiro recebendo paciente durante o evento Ultraformer & BB Laser em Capanema",
+          },
+          {
+            src: imagens.eventoCapanema6,
+            alt: "Atendimento especial Ultraformer & BB Laser na unidade de Capanema",
+          },
+          {
+            src: imagens.eventoCapanema7,
+            alt: "Dra. Vera Cordeiro com pacientes atendidas em Capanema - PA",
+          },
+          {
+            src: imagens.eventoCapanema8,
+            alt: "Registro do dia de atendimentos Ultraformer & BB Laser em Capanema",
+          },
+          {
+            src: imagens.eventoCapanema9,
+            alt: "Dra. Vera Cordeiro e paciente durante programação especial em Capanema",
+          },
+          {
+            src: imagens.eventoCapanema10,
+            alt: "Acolhimento às pacientes no evento Ultraformer & BB Laser em Capanema - PA",
+          },
+        ],
+      },
+      {
+        id: "workshop-rennova",
+        date: "Atualização Científica",
+        title: "Workshop Rennova",
+        subtitle: "Bioestimuladores de colágeno e anatomia facial aplicada",
+        description:
+          "Participação da Dra. Vera Cordeiro em workshop técnico da Rennova focado em reconstituição clínica de bioestimuladores de colágeno (Elleva) e mapeamento anatômico para aplicações faciais seguras.",
+        photos: [
+          {
+            src: imagens.eventoRennova1,
+            alt: "Dra. Vera Cordeiro ao lado do display Rennova Elleva 150 durante o Workshop Rennova",
+          },
+          {
+            src: imagens.eventoRennova2,
+            alt: "Conteúdo técnico sobre reconstituição clínica apresentado no Workshop Rennova",
+          },
+          {
+            src: imagens.eventoRennova3,
+            alt: "Mapeamento anatômico facial apresentado durante o Workshop Rennova",
+          },
+        ],
+      },
+      {
+        id: "workshop-cimed",
+        date: "Atualização Científica",
+        title: "Workshop Cimed",
+        subtitle: "Protocolo fotográfico, envelhecimento facial e PLLA",
+        description:
+          "Participação da Dra. Vera Cordeiro em encontro técnico da Cimed (Ponto HOF), abordando padronização fotográfica, análise das etapas do envelhecimento facial e protocolos para região cervical com Milimetric PRO PLLA.",
+        photos: [
+          {
+            src: imagens.eventoCimed1,
+            alt: "Dra. Vera Cordeiro credenciada durante o Workshop Cimed / Ponto HOF",
+          },
+          {
+            src: imagens.eventoCimed2,
+            alt: "Dra. Vera Cordeiro e palestrante da Cimed em momento de confraternização do workshop",
+          },
+          {
+            src: imagens.eventoCimed3,
+            alt: "Demonstração prática de marcação cervical durante o Workshop Cimed",
+          },
+          {
+            src: imagens.eventoCimed4,
+            alt: "Palestra sobre análise do envelhecimento facial aos 25, 45 e 65 anos no Workshop Cimed",
+          },
+          {
+            src: imagens.eventoCimed5,
+            alt: "Conteúdo sobre protocolo fotográfico clínico padronizado apresentado no Workshop Cimed",
+          },
+          {
+            src: imagens.eventoCimed6,
+            alt: "Estudo de proporções e avaliação facial durante o Workshop Cimed",
+          },
+          {
+            src: imagens.eventoCimed7,
+            alt: "Detalhamento técnico do protocolo cervical Milimetric PRO PLLA no Workshop Cimed",
+          },
+        ],
+      },
+      {
+        id: "circuito-estetica-belem",
+        date: "Atualização Científica · Belém - PA",
+        title: "Circuito de Estética Belém",
+        subtitle: "Congresso, palestras e atualização em cosmetologia avançada",
+        description:
+          "Presença da Dra. Vera Cordeiro no Circuito de Estética Belém, acompanhando palestras técnicas, protocolos faciais e corporais, lançamentos em cosmetologia avançada e troca de experiências com especialistas.",
+        photos: [
+          {
+            src: imagens.eventoCircuito1,
+            alt: "Dra. Vera Cordeiro diante do painel luminoso oficial do Circuito de Estética Belém",
+          },
+          {
+            src: imagens.eventoCircuito2,
+            alt: "Dra. Vera Cordeiro no espaço institucional do Circuito de Estética Belém",
+          },
+          {
+            src: imagens.eventoCircuito3,
+            alt: "Dra. Vera Cordeiro na área de expositores do Circuito de Estética Belém",
+          },
+          {
+            src: imagens.eventoCircuito4,
+            alt: "Dra. Vera Cordeiro com colegas profissionais durante o Circuito de Estética Belém",
+          },
+          {
+            src: imagens.eventoCircuito5,
+            alt: "Dra. Vera Cordeiro em momento de networking com palestrante do Circuito de Estética Belém",
+          },
+          {
+            src: imagens.eventoCircuito6,
+            alt: "Palestra sobre protocolo corporal e marcação estratégica no Circuito de Estética Belém",
+          },
+          {
+            src: imagens.eventoCircuito7,
+            alt: "Apresentação científica sobre cosmetologia avançada durante o Circuito de Estética Belém",
+          },
+        ],
+      },
+      {
+        id: "workshop-fios-pdo-phd",
+        date: "03 de Outubro · Belém - PA",
+        title: "Workshop Fios de PDO faciais PHD",
+        subtitle: "2º Workshop teórico e prático de fios de PDO · PHD Academy",
+        description:
+          "Participação da Dra. Vera Cordeiro no 2º Workshop de Fios de PDO Facial da PHD Academy, com imersão teórica e prática sobre estímulo de colágeno tipo I e III, vetores de sustentação e abordagem anatômica facial.",
+        photos: [
+          {
+            src: imagens.eventoPdo1,
+            alt: "Dra. Vera Cordeiro ao lado do palestrante Eduardo Natal durante o 2º Workshop Fios de PDO Facial PHD",
+          },
+          {
+            src: imagens.eventoPdo2,
+            alt: "Credencial oficial da Dra. Vera Cordeiro no 2º Workshop Fios de PDO Facial PHD em Belém",
+          },
+          {
+            src: imagens.eventoPdo3,
+            alt: "Dra. Vera Cordeiro com colegas profissionais durante o Workshop Fios de PDO Facial PHD",
+          },
+          {
+            src: imagens.eventoPdo4,
+            alt: "Momento de confraternização entre participantes e equipe do Workshop Fios de PDO Facial PHD",
+          },
+          {
+            src: imagens.eventoPdo5,
+            alt: "Apresentação técnica da PHD Academy sobre indicações de fios mono para estímulo de colágeno",
+          },
+          {
+            src: imagens.eventoPdo6,
+            alt: "Embasamento científico apresentado no Workshop Fios de PDO Facial PHD",
+          },
+          {
+            src: imagens.eventoPdo7,
+            alt: "Demonstração anatômica de vetores de sustentação com fios de PDO faciais",
           },
         ],
       },
