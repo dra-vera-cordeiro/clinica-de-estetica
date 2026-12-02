@@ -8,6 +8,7 @@ import {
   useAdvancedMarkerRef,
 } from "@vis.gl/react-google-maps";
 import { SITE_CONFIG } from "../config";
+import { areImagesReady, onImagesReady } from "../utils/imageLoader";
 
 const MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as
   | string
@@ -63,19 +64,25 @@ export function ClinicLocationMap() {
   const { brand, contact } = SITE_CONFIG;
   const belemUnit = contact.units[0];
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const [inViewport, setInViewport] = useState(false);
+  const [imagesReady, setImagesReady] = useState(() => areImagesReady());
+
+  useEffect(() => {
+    if (imagesReady) return;
+    return onImagesReady(() => setImagesReady(true));
+  }, [imagesReady]);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === "undefined") {
-      setShouldLoadMap(true);
+      setInViewport(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setShouldLoadMap(true);
+          setInViewport(true);
           observer.disconnect();
         }
       },
@@ -85,6 +92,8 @@ export function ClinicLocationMap() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  const shouldLoadMap = imagesReady && inViewport;
 
   const hasValidApiKey =
     Boolean(MAPS_API_KEY) && MAPS_API_KEY !== "MY_GOOGLE_MAPS_API_KEY";

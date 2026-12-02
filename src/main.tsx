@@ -1,6 +1,10 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import { preloadAllSiteImages } from "./utils/imageLoader";
+
+// Inicia imediatamente o carregamento prioritário de todas as imagens antes da renderização
+preloadAllSiteImages();
 
 // Tier 1 Google Maps Platform quota & auth failure listener
 (window as Window & { gm_authFailure?: () => void }).gm_authFailure = () => {

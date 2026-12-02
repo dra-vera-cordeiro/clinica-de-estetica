@@ -27,7 +27,9 @@ export function BrandLogo({ tone = "dark", size = "sm" }: BrandLogoProps) {
           alt={brand.name}
           width={56}
           height={56}
-          decoding="async"
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className="w-full h-full object-cover rounded-full"
